@@ -1,7 +1,7 @@
 {
-  "name": "Proyecto-final-teoria-de-lenguajes-formales",
-  "version": "1.0",
-  "description": "Analizador lexico typescript",
+  "name": "Proyecto-final-Teoria-lenguajes-formales",
+  "version": "1",
+  "description": "Analizador lexico Typescript",
   "main": "index.js",
   "type": "module",
   "scripts": {

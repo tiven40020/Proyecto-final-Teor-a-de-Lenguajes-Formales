@@ -10,32 +10,27 @@
 
 <body>
     <div class="contenedor-titulo">
-        <h1>Analizador Léxico para el Lenguaje TypeScript</h1>
+        <h1>Analizador Lexico de lenguaje Typescript</h1>
     </div>
     <div class="contenedor-contenido">
         <textarea id="entrada" placeholder="Escribe tu código."></textarea>
         <button id="boton-analizar">Analizar</button>
     </div>
-
-    <div class="contenedor-tabla">
-        <h2>Resultado</h2>
-        <table id="tabla-resultados">
-            <thead>
-                <tr>
-                    <th>Lexema</th>
-                    <th>Token</th>
-                    <th>Fila</th>
-                    <th>Columna</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
-    </div>
-    <div class="contenedor-errores">
-        <h2>Errores</h2>
-        <ul id="errores" class="error"></ul>
-    </div>
-    <script type="module" src="./main.js"></script>
+    <h2>Resultado</h2>
+    <table id="tabla-resultados">
+        <thead>
+            <tr>
+                <th>Lexema</th>
+                <th>Token</th>
+                <th>Fila</th>
+                <th>Columna</th>
+            </tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+    <h2>Errores</h2>
+    <ul id="errores" class="error"></ul>
+    <script type="module" src="./index.js"></script>
 </body>
 
 </html>

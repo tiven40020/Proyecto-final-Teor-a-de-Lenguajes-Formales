@@ -25,6 +25,6 @@ botonAnalizar.addEventListener('click', () => {
     errors.forEach(e => {
         const li = document.createElement('li');
         li.textContent = `${e.msg} (Fila: ${e.line}, Columna: ${e.col})`;
-        errorsList.appendChild(li);
+        errores.appendChild(li);
     });
 });
