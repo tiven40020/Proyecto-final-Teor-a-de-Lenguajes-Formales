@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analizador léxico</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="contenedor-titulo">
+        <h1>Analizador Léxico para el Lenguaje TypeScript</h1>
+    </div>
+    <div class="contenedor-contenido">
+        <textarea id="entrada" placeholder="Escribe tu código."></textarea>
+        <button id="boton-analizar">Analizar</button>
+    </div>
+
+    <div class="contenedor-tabla">
+        <h2>Resultado</h2>
+        <table id="tabla-resultados">
+            <thead>
+                <tr>
+                    <th>Lexema</th>
+                    <th>Token</th>
+                    <th>Fila</th>
+                    <th>Columna</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <div class="contenedor-errores">
+        <h2>Errores</h2>
+        <ul id="errores" class="error"></ul>
+    </div>
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>

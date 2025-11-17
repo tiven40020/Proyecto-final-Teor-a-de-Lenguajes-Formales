@@ -1,0 +1,12 @@
+{
+  "name": "Proyecto-final-teoria-de-lenguajes-formales",
+  "version": "1.0",
+  "description": "Analizador lexico typescript",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "",
+  "license": "MIT"
+}

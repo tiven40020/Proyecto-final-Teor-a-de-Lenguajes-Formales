@@ -1,0 +1,123 @@
+.contenedor-titulo h1 {
+    margin-bottom: 15px;
+    margin-left: 5%;
+    font-weight: 700;
+    background: linear-gradient(to right, #6366f1, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+.contenedor-contenido {
+    width: 100%;
+}
+
+
+#entrada {
+    width: 90%;
+    margin: auto;
+    padding: 0.7%;
+    height: 220px;
+    overflow-y: scroll;
+    display: flex;
+    justify-content: center;
+
+    background: #1e1e2f;
+    border: 1px solid #4f46e5;
+    border-radius: 10px;
+    color: #e5e7eb;
+}
+
+
+table {
+    width: 90%;
+    margin: auto;
+    margin-top: 25px;
+    border-collapse: collapse;
+    background: #202135;
+    color: #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+
+th,
+td {
+    border-bottom: 1px solid #2d2f48;
+    padding: 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+
+th {
+    background: linear-gradient(to right, #4f46e5, #7c3aed);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: #ffffff;
+}
+
+
+tr:hover {
+    background: rgba(139, 92, 246, 0.15);
+}
+
+
+.error {
+    color: #f87171;
+    font-weight: bold;
+}
+
+#boton-analizar {
+    margin: 20px 5% 0 5%;
+    padding: 12px 35px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+
+    background: linear-gradient(to right, #6366f1, #8b5cf6);
+    color: white;
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.3);
+
+    transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+#boton-analizar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 22px rgba(124, 58, 237, 0.45);
+}
+
+
+h2 {
+    text-align: center;
+    margin-top: 45px;
+    text-transform: uppercase;
+    font-weight: 600;
+
+    background: linear-gradient(to right, #4f46e5, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#errorsList {
+    list-style: none;
+    padding: 0;
+    text-align: center;
+}
+
+#errorsList li {
+    width: 60%;
+    margin: 10px auto;
+    padding: 12px;
+
+    background: linear-gradient(to right, #7f1d1d, #991b1b);
+    color: #fca5a5;
+    font-weight: 600;
+
+    border-radius: 6px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
