@@ -1,5 +1,5 @@
 import Token from './Token.js';
-import Error from './Error.js';
+import ErrorTS from './Error.js';
 
 export default class TSContent {
     constructor(input) {
@@ -8,7 +8,7 @@ export default class TSContent {
         this.line = 1;
         this.col = 1;
         this.tokens = [];
-        this.errors = new Error();
+        this.errors = new ErrorTS();
 
         this.keywords = new Set([
             'break','case','catch','class','const','continue','debugger','default','delete','do',
@@ -42,10 +42,26 @@ export default class TSContent {
         this.errors.add(message, line, col);
     }
 
-    isLetter(ch) { return ch !== null && /[A-Za-z_$\u00C0-\u017F]/.test(ch); }
-    isDigit(ch) { return ch !== null && /[0-9]/.test(ch); }
-    isAlnum(ch) { return ch !== null && /[A-Za-z0-9_$\u00C0-\u017F]/.test(ch); }
-    isWhitespace(ch) { return ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n'; }
+   isLetter(ch) {
+    if (ch === null) return false;
+    const code = ch.charCodeAt(0);
+    return (code >= 65 && code <= 90) ||   // A-Z
+           (code >= 97 && code <= 122) ||  // a-z
+           ch === '_' || ch === '$';
+}
+
+isDigit(ch) {
+    if (ch === null) return false;
+    const code = ch.charCodeAt(0);
+    return code >= 48 && code <= 57; // 0-9
+}
+
+isAlnum(ch) {
+    return this.isLetter(ch) || this.isDigit(ch);
+}
+isWhitespace(ch) {
+    return ch === ' ' || ch === '\t' || ch === '\r' || ch === '\n';
+}
 
     startsWith(s) { return this.input.startsWith(s, this.pos); }
 
@@ -209,13 +225,20 @@ export default class TSContent {
             }
 
             // Identifiers / Keywords
-            if (this.isLetter(ch) || ch === '#') {
+           if (this.isLetter(ch) || ch === '#') {
                 let lex = this.advance();
                 while (this.peek() !== null && this.isAlnum(this.peek())) lex += this.advance();
 
+                // Identificador privado (#algo)
                 if (lex.startsWith('#')) {
-                    this.addToken('NOMBRE_PRIVADO', lex, startLine, startCol);
-                    continue;
+                 this.addToken('NOMBRE_PRIVADO', lex, startLine, startCol);
+                continue;
+                }
+
+            // Identificador demasiado largo (>30 chars)
+                if (lex.length > 30) {
+                    this.addError(`Identificador demasiado largo: '${lex}'`, startLine, startCol);
+                 continue;
                 }
 
                 if (this.keywords.has(lex)) {
@@ -223,7 +246,7 @@ export default class TSContent {
                 } else if (this.types.has(lex)) {
                     this.addToken('TIPO', lex, startLine, startCol);
                 } else {
-                    this.addToken('IDENTIFICADOR', lex, startLine, startCol);
+                        this.addToken('IDENTIFICADOR', lex, startLine, startCol);
                 }
                 continue;
             }

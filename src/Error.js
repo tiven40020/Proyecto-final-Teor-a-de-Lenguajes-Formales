@@ -1,4 +1,4 @@
-class Error {
+class ErrorTS {
     constructor() {
         this.errors = [];
     }
@@ -16,4 +16,4 @@ class Error {
     }
 }
 
-export default Error;
+export default ErrorTS;
